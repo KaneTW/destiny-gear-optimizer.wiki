@@ -13,7 +13,7 @@ Given a naive state `(gs, A)` and a chosen action `a in A`, a reward is a vector
 # State reduction
 As is, the set spanned by `S_naive` is too big to be realistically manageable, we use several observations to reduce it.
 ## Action space reduction
-* Each action has a probability mass function for its reward. By grouping them by arity, encoding how often an action equivalence set can be executed, we can get an action state `SA_a` with `|SA_a| = arity of a`, and `SA = product(SA_a, a in A)`. This replaces A^n in the state.
+* Each action has a probability mass function for its reward. By grouping them by PMF, we get the number of actions with the same PMF; we call that number arity. We can get an action state `SA_a` with `|SA_a| = arity of a`, and `SA = product(SA_a, a in A)`. This replaces A^n in the state.
 ## Gear set space reduction
 * Consider that for the calculation of a power gain, only the mean (when approaching reward boundaries, e.g. 1046-1049 or 1058-1060) and the deviation of the mean (to determine whether a reward would be a gain) matters. If you can guarantee to always be within one reward regime (i.e. power gain is constant) then you don't need to store the mean at all.
 * Furthermore, consider that in general, flattening your power level so that the mean deviation is non-negative is a reasonable option. This restricts the mean deviation to sum up to less than 8, giving a set of size around 6000. (sum of number of weak k-combinations of 8 from k=0 to 7). We denote this as `MSD = { d : ΔPL, sum d < 8 }`
