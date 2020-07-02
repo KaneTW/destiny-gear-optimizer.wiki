@@ -39,7 +39,7 @@ We also don't consider multi-character optimization here. A multi-character exte
 Let's formulate this as a stochastic dynamic problem: Let `V : S -> R` be our value function that assigns a value to each state, and `pi : S -> A` be a corresponding policy (also representable as `W : S -> (A, R)`, which we do internally).
 
 Then:
-`V(m, msd, sa) = max_{possible a in sa}( sum_{slot}( P(slot | a) * (reward(m, msd, slot) + V(m', msd', sa')` where `m', msd', sa'` is the state after acquiring a reward in `slot`.
+`V(m, msd, sa) = max_{possible a in sa}( sum_{slot}( P(slot | a) * (reward(m, msd, slot) + V(m', msd', sa')` where `m', msd', sa'` is the state after acquiring a reward in `slot`. (and `pi` is just `argmax`; the combined version `W` takes both at once, avoiding recomputation)
 
 Alternately, we can formulate this as
 `V(m, msd, sa) = max_{possible a in sa}( E[reward; m, msd] + sum_{slot} P(slot|a) * V(m', msd', sa')`
