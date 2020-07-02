@@ -36,4 +36,12 @@ We consider flattening a free action. This holds for Season of Arrivals in the p
 We also don't consider multi-character optimization here. A multi-character extension would involve sharing part of the MSD in a rather complicated manner. It's conceivable that there exists an edge case where it's worth to swap to another character and then return to the original one, although rather unlikely.
 
 # Stochastic dynamic programming
-TODO.
+Let's formulate this as a stochastic dynamic problem: Let `V : S -> R` be our value function that assigns a value to each state, and `pi : S -> A` be a corresponding policy (also representable as `W : S -> (A, R)`, which we do internally).
+
+Then:
+`V(m, msd, sa) = max_{possible a in sa}( sum_{slot}( P(slot | a) * (reward(m, msd, slot) + V(m', msd', sa')` where `m', msd', sa'` is the state after acquiring a reward in `slot`.
+
+Alternately, we can formulate this as
+`V(m, msd, sa) = max_{possible a in sa}( E[reward; m, msd] + sum_{slot} P(slot|a) * V(m', msd', sa')`
+
+SA forms a graded lattice structure. This means that V never interacts with a higher or equal rank, and backtracking is impossible. A single pass will always compute the optimal value, and allows for more efficient memoization.
